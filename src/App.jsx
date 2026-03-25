@@ -1,4 +1,6 @@
 import Card from "./Card";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
 const App = () => {
   const jobs = [
   {
@@ -112,11 +114,10 @@ const App = () => {
     button: "Apply Now"
   }
 ];
-
-console.log(jobs);
-  return(
-    <div>
+ return(<>
+   <Navbar className='bg-color-blue' title = "Home" About = "About Us"/>
     <div className="main">
+       
 {jobs.map (function(job, index){
          return <div key={index}>
           <Card company={job.company} logo={job.logo} date={job.date} post={job.post} 
@@ -124,8 +125,10 @@ console.log(jobs);
          button={job.button}/> 
          </div>
         })}
+       
     </div>
-    </div>
+    <Footer/>
+    </>
   )
 }
 export default App;
